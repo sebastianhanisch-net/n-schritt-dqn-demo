@@ -51,7 +51,7 @@ sie nur Feld für Feld weiter. Die Frage der Demo: **Lernt der Roboter schneller
 | 5 Schritte | 0 | 48 | 2 |
 | 5 Schritte, Summe endet vor einem Sturz | 50 | 0 | 0 |
 
-- Mit 5 Schritten Vorausschau nimmt kein Lauf den kürzesten Weg.
+- Mit 5 Schritten Vorausschau nimmt keiner der 50 Läufe den kürzesten Weg.
 - Die dritte Zeile ist eine Gegenprobe: Endet die Summe vor jedem späteren Sturz, verschwindet der Umweg. Die Umwege entstehen also dadurch, dass
   Stürze beim Erkunden in die Lernziele der Felder davor eingehen.
 

@@ -123,7 +123,7 @@ else:
                     key=f"werte_{L}_{n}_{seed}", config={"displayModeBar": False})
     st.caption(
         "Je Feld die größere der beiden Schätzungen (vorwärts oder zurück). Gestrichelt: der wahre Wert, wenn der Roboter keinen Fehler macht "
-        "(0,99 je Schritt, den die Belohnung entfernt ist)."
+        "(das letzte Feld hat den Wert 1, je Feld weiter weg das 0,99-Fache)."
     )
 
 st.download_button("📄 Ergebnis als PDF", data=build_pdf(daten, L, n), file_name="vorausschau.pdf", mime="application/pdf")
