@@ -180,9 +180,10 @@ st.warning(
 )
 st.markdown(
     f"""
-**Warum:** Im Speicher liegen auch zufällige Schritte, die in die Klippe führten. Ein Lernziel über mehrere Schritte rechnet so einen Sturz
-auch den Feldern davor an, obwohl der Roboter dort nur zufällig gefallen ist. Die Gegenprobe beendet die Summe vor jedem späteren Sturz: Dann
-gehen {kurz['n5schnitt']['kurz']} von 50 Läufen den kürzesten Weg. Sie ist eine Probe und kein Rezept: Wo Stürze auch ohne Zufall des Roboters
+**Warum:** Im Speicher liegen auch Schritte, die in die Klippe führten, sei es durch Zufall beim Erkunden oder weil das Netz noch falsch
+entschieden hat. Ein Lernziel über mehrere Schritte rechnet so einen Sturz auch den Feldern davor an, obwohl der Roboter von dort aus nicht wieder
+so gehen muss. Die Gegenprobe beendet die Summe vor jedem späteren Sturz: Dann gehen {kurz['n5schnitt']['kurz']} von 50 Läufen den kürzesten
+Weg. Zufallsstürze und Fehlentscheidungen trennt sie nicht. Sie ist eine Probe und kein Rezept: Wo Stürze auch ohne Zufall des Roboters
 passieren, unterschätzte sie das Risiko.
 """
 )
@@ -196,7 +197,7 @@ st.markdown(
     """
 | Annahme | Was das heißt |
 |---|---|
-| **Ein n-Schritt-Ziel ohne Korrektur** | Es unterstellt, dass die gespeicherten Schritte auch so wieder gegangen würden. Beim Erkunden stimmt das nicht; an der Klippe kostet es den kurzen Weg. |
+| **Ein n-Schritt-Ziel ohne Korrektur** | Es unterstellt, dass die gespeicherten Schritte auch so wieder gegangen würden. Beim Erkunden und solange sich die Schätzungen noch ändern, stimmt das nicht; an der Klippe kostet es den kurzen Weg. |
 | **„Gelöst“ heißt erstmals** | Gezählt wird der erste Zeitpunkt, an dem alle Felder stimmen. Ob es dabei bleibt, misst die Demo nicht. |
 | **Eine Einstellung** | Lernrate 0,001 im Gang und 0,003 im Raster, Zielnetz alle 100 Schritte, je Aufgabe für alle n gleich. Andere Werte ändern die Zahlen. |
 | **Zwei kleine Welten** | Alle Aussagen gelten für diesen Gang und dieses Raster. |
@@ -234,7 +235,7 @@ Schritte. Zufall: SplitMix64; der Zufalls-Seed ist die Nummer des Laufs, die Tab
 
 **Literatur.** Hessel, M. u. a. (2018): Rainbow (AAAI; arXiv 1710.02298). Dort gehört das Mehrschritt-Ziel zu den zwei wichtigsten Bausteinen.
 Hernandez-Garcia, J. F. und Sutton, R. S. (2019; arXiv 1901.07510): Auf Mountain Car verbesserte ein größeres n bei allen verglichenen Verfahren die Leistung über das ganze Training.
-Fedus, W. u. a. (2020; arXiv 2007.06700): Unkorrigierte n-Schritt-Ziele helfen auf Atari, sind aber theoretisch nicht gedeckt.
+Fedus, W. u. a. (2020; arXiv 2007.06700): Auf Atari sind es unkorrigierte n-Schritt-Ziele, mit denen DQN von einem größeren Speicher profitiert; mit weniger Daten kann DQN mit n-Schritt-Ziel auch schlechter sein. Für Daten aus einer anderen Verhaltensregel als der bewerteten sind sie theoretisch nicht gedeckt.
 """
     )
 

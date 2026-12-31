@@ -5,7 +5,7 @@
 Stück der Linie „Vier Reparaturen für DQN“ in der „Konzepte“-Reihe der Website „Sebastian Hanisch – Operations Research und Machine Learning“.
 Die Linie nimmt ein kleines DQN und tauscht je Stück einen Baustein: hier das **Lernziel**. Die Mehrschritt-Idee selbst, mit Tabellen statt Netz,
 zeigt die Reihe „Mehrschritt-Lernen“ (zum Beispiel die [Sarsa(λ)-Demo](https://github.com/sebastianhanisch-net/sarsa-lambda-demo)). Hier geht es um das
-Netz mit Speicher und unkorrigiertem Q-Ziel und um die Kehrseite beim Erkunden.
+Netz mit Speicher und unkorrigiertem Q-Ziel und um die Kehrseite an der Klippe.
 
 ## Warum dieses Problem
 
@@ -53,7 +53,8 @@ sie nur Feld für Feld weiter. Die Frage der Demo: **Lernt der Roboter schneller
 
 - Mit 5 Schritten Vorausschau nimmt keiner der 50 Läufe den kürzesten Weg.
 - Die dritte Zeile ist eine Gegenprobe: Endet die Summe vor jedem späteren Sturz, verschwindet der Umweg. Die Umwege entstehen also dadurch, dass
-  Stürze beim Erkunden in die Lernziele der Felder davor eingehen.
+  spätere Stürze aus dem Speicher in die Lernziele der Felder davor eingehen. Ob ein solcher Sturz ein Zufallsschritt beim Erkunden war oder eine
+  Fehlentscheidung des noch unfertigen Netzes, trennt die Gegenprobe nicht.
 
 ## Ehrliche Grenzen
 
